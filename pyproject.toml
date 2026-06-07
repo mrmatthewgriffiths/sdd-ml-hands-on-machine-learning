@@ -1,0 +1,60 @@
+[project]
+name = "sdd-ml-hands-on-machine-learning"
+version = "0.1.0"
+description = "Spec-Driven Development Machine Learning Template"
+readme = "README.md"
+requires-python = "==3.12" # Locked to 3.12 for tensorflow
+dependencies = [
+    # --- Data Manipulation & Analysis ---
+    "numpy<2.0.0",         # Pinned to <2.0.0 to maintain broad ML framework compatibility
+    "polars",
+
+    # --- Image Processing & Augmentation ---
+    "pillow",
+    "opencv-python",
+
+    # --- Data Ingestion & Progress Tracking ---
+    "requests",
+    "urllib3",
+    "tqdm",
+
+    # --- Evaluation & Traditional ML ---
+    "scikit-learn",
+
+    # --- Deep Learning Architecture (Uncomment your framework of choice via `uv add`) ---
+    # "tensorflow-macos",  # Core TF optimized for macOS ARM64
+    # "tensorflow-metal",  # Plugin to enable GPU hardware acceleration via Apple Metal
+    # "torch",             # PyTorch Core
+    # "torchvision",       # PyTorch Vision Utilities
+    # "torchaudio",        # PyTorch Audio Utilities
+
+    # --- Build Tools ---
+    "setuptools==81.0.0",  # Pinned to support tensorboard compatibility
+]
+
+# --- Development Tools (Ignored in production / Docker builds) ---
+[dependency-groups]
+dev = [
+    # --- VS Code & Jupyter Orchestration ---
+    "jupyter",
+    "ipykernel",
+
+    # --- Testing ---
+    "pytest>=8.0.0",
+    "pytest-mock",
+
+    # --- Linting, Formatting, & Typing ---
+    "ruff",                # Lightning-fast formatter and linter (replaces Black/Flake8)
+    # "mypy",              # Uncomment if strict static type checking is required later
+
+    # --- Documentation (MkDocs) ---
+    "mkdocs", 
+    "mkdocs-material", 
+    "mkdocstrings[python]",
+
+        # --- Visualization ---
+    "matplotlib",
+    "seaborn",
+    "wordcloud",
+
+]
